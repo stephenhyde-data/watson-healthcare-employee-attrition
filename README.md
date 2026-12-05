@@ -59,6 +59,7 @@ The project combines exploratory data analysis, statistical summaries and intera
 5. Monitor departmental attrition through regular KPI reporting.
 
 ## Power BI Dashboard
+![Watson Healthcare Power BI Dashboard](watson-healthcare-dashboard.PNG)
 
 The dashboard includes:
 
