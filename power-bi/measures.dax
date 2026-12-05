@@ -1,0 +1,51 @@
+// Reference DAX; create each definition separately.
+// KPI measures
+Total Employees = COUNTROWS('Employee Attrition')
+
+Employees Left = CALCULATE([Total Employees], 'Employee Attrition'[Attrition] = "Yes")
+
+Employees Retained = CALCULATE([Total Employees], 'Employee Attrition'[Attrition] = "No")
+
+Attrition Rate = DIVIDE([Employees Left], [Total Employees])
+
+// Format Attrition Rate as Percentage (2 decimals).
+
+// Calculated columns: match the screenshot's band definitions.
+Age Group = SWITCH(TRUE(), 'Employee Attrition'[Age] <= 25, "18-25", 'Employee Attrition'[Age] <= 35, "26-35", 'Employee Attrition'[Age] <= 45, "36-45", 'Employee Attrition'[Age] <= 55, "46-55", "56+")
+
+Tenure Group = SWITCH(TRUE(), 'Employee Attrition'[YearsAtCompany] <= 1, "0-1 Years", 'Employee Attrition'[YearsAtCompany] <= 3, "2-3 Years", 'Employee Attrition'[YearsAtCompany] <= 5, "4-5 Years", 'Employee Attrition'[YearsAtCompany] <= 10, "6-10 Years", "11+ Years")
+
+Income Group = SWITCH(TRUE(), 'Employee Attrition'[MonthlyIncome] < 3000, "Below 3,000", 'Employee Attrition'[MonthlyIncome] < 6000, "3,000-5,999", 'Employee Attrition'[MonthlyIncome] < 10000, "6,000-9,999", 'Employee Attrition'[MonthlyIncome] < 15000, "10,000-14,999", "15,000+")
+
+// Conditional formatting measures (reference patterns; Work-Life Balance was tested in the original report).
+// Tied highest rates share the highlight. Blank groups are grey.
+
+Work Life Balance Colour =
+VAR CurrentRate = [Attrition Rate]
+VAR HighestRate = MAXX(ALLSELECTED('Employee Attrition'[WorkLifeBalance]), [Attrition Rate])
+RETURN IF(NOT ISBLANK(CurrentRate) && CurrentRate = HighestRate, "#087F70", "#D3D7DB")
+
+Overtime Colour =
+VAR CurrentRate = [Attrition Rate]
+VAR HighestRate = MAXX(ALLSELECTED('Employee Attrition'[OverTime]), [Attrition Rate])
+RETURN IF(NOT ISBLANK(CurrentRate) && CurrentRate = HighestRate, "#087F70", "#D3D7DB")
+
+Department Colour =
+VAR CurrentRate = [Attrition Rate]
+VAR HighestRate = MAXX(ALLSELECTED('Employee Attrition'[Department]), [Attrition Rate])
+RETURN IF(NOT ISBLANK(CurrentRate) && CurrentRate = HighestRate, "#087F70", "#D3D7DB")
+
+Age Group Colour =
+VAR CurrentRate = [Attrition Rate]
+VAR HighestRate = MAXX(ALLSELECTED('Employee Attrition'[Age Group]), [Attrition Rate])
+RETURN IF(NOT ISBLANK(CurrentRate) && CurrentRate = HighestRate, "#087F70", "#D3D7DB")
+
+Tenure Colour =
+VAR CurrentRate = [Attrition Rate]
+VAR HighestRate = MAXX(ALLSELECTED('Employee Attrition'[Tenure Group]), [Attrition Rate])
+RETURN IF(NOT ISBLANK(CurrentRate) && CurrentRate = HighestRate, "#087F70", "#D3D7DB")
+
+Income Colour =
+VAR CurrentRate = [Attrition Rate]
+VAR HighestRate = MAXX(ALLSELECTED('Employee Attrition'[Income Group]), [Attrition Rate])
+RETURN IF(NOT ISBLANK(CurrentRate) && CurrentRate = HighestRate, "#087F70", "#D3D7DB")
