@@ -15,6 +15,12 @@ Identify which employee groups experience higher attrition and recommend proport
 
 Four KPIs, six analytical charts, interactive Department, Gender and Job Role filters and conditional colour formatting. The image is a static preview; see [Power BI documentation and DAX](power-bi/README.md) for the model, known grouping differences and implementation status.
 
+### Page 2 – Key Insights & Recommendations
+
+![Watson Healthcare Key Insights and Recommendations](images/watson-healthcare-key-insights.png)
+
+A management-focused summary presenting key analytical findings, actionable employee retention recommendations, statistical findings and analytical limitations. This page presents full-dataset findings and is not affected by interactive dashboard filters.
+
 ## Explore the project
 
 | Deliverable | Open |
